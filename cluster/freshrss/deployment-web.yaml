@@ -39,7 +39,7 @@ spec:
             - secretRef:
                 name: freshrss-app-env
           # registry-proxy image-prefix
-          image: cr.nathanv.app/docker.io/freshrss/freshrss:1.30.4
+          image: cr.nathanv.app/docker.io/freshrss/freshrss:1.31.0
           name: freshrss
           # cron job redirects stderr to /proc/1/fd/2, which the default
           # AppArmor profile denies
