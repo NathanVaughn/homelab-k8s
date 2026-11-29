@@ -31,8 +31,10 @@ spec:
               value: "false"
             - name: TZ
               value: America/Chicago # required for print time estimation
+            - name: PIP_INDEX_URL
+              value: https://pkgs.nathanv.app/pypi/simple/
           # registry-proxy image-prefix
-          image: cr.nathanv.app/docker.io/octoprint/octoprint:1.11.8
+          image: cr.nathanv.app/ghcr.io/octoprint/octoprint:2.0.2
           name: octoprint
           securityContext:
             privileged: true # for device access
