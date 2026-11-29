@@ -41,6 +41,11 @@ spec:
           # registry-proxy image-prefix
           image: cr.nathanv.app/docker.io/freshrss/freshrss:1.30.4
           name: freshrss
+          # cron job redirects stderr to /proc/1/fd/2, which the default
+          # AppArmor profile denies
+          securityContext:
+            appArmorProfile:
+              type: Unconfined
           ports:
             - containerPort: 80
           volumeMounts:
