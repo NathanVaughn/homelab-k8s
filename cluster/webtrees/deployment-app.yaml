@@ -51,7 +51,7 @@ spec:
                 name: webtrees-app-env
           # registry-proxy image-prefix
           image: cr.nathanv.app/ghcr.io/nathanvaughn/webtrees:2.2.6
-          pullPolicy: Always
+          imagePullPolicy: Always
           name: webtrees
           ports:
             - containerPort: 80
