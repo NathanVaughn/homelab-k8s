@@ -36,6 +36,7 @@ spec:
           # registry-proxy image-prefix
           image: cr.nathanv.app/ghcr.io/octoprint/octoprint:2.0.2
           name: octoprint
+          pullPolicy: Always
           securityContext:
             privileged: true # for device access
             runAsUser: 0
