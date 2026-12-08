@@ -1,9 +1,8 @@
 import shlex
-import subprocess
 import time
 
 from pyinfra import host, inventory
-from pyinfra.api import Host
+from pyinfra.api import Host, StringCommand
 from pyinfra.facts import server as server_facts
 from pyinfra.operations import apt, python, server
 
@@ -12,53 +11,81 @@ apt.dist_upgrade(name="apt dist-upgrade", _sudo=True)
 apt.upgrade(name="apt upgrade --autoremove", auto_remove=True, _sudo=True)
 
 
-def run_kubectl_on_control_plane(
-    control_plane: Host, arguments: list[str], ignore_errors: bool = False
-) -> bool:
-    node_name = control_plane.get_fact(server_facts.Hostname)
-    node_ip = subprocess.check_output(
-        [
-            "kubectl",
-            "get",
-            "node",
-            node_name,
-            "-o",
-            'jsonpath={.status.addresses[?(@.type=="InternalIP")].address}',
-        ],
-        text=True,
-    ).strip()
-    if not node_ip:
-        raise RuntimeError(f"No InternalIP found for control-plane node {node_name}")
-
-    ssh_command = [
-        "ssh",
-        "-o",
-        f"HostName={node_ip}",
-        "-o",
-        f"HostKeyAlias={control_plane.name}",
-        "-o",
-        "BatchMode=yes",
-        "-o",
-        "ConnectTimeout=5",
-        f"{control_plane.data.get('ssh_user', 'ubuntu')}@{control_plane.name}",
-        f"sudo kubectl {shlex.join(arguments)}",
+def kubectl_on_control_plane(
+    node: Host, arguments: list[str], ignore_errors: bool = False
+) -> tuple[bool, str]:
+    """
+    Run kubectl on another etcd voter (over pyinfra's existing SSH connection),
+    trying each in turn until one has a responsive API server.
+    """
+    candidates = [
+        candidate
+        for candidate in inventory.hosts.values()
+        if candidate.name != node.name and candidate.data.get("etcd_voter", True)
     ]
-    result = subprocess.run(ssh_command, check=False)
-    if result.returncode and not ignore_errors:
-        raise subprocess.CalledProcessError(result.returncode, ssh_command)
-    return result.returncode == 0
+    command = StringCommand(f"kubectl {shlex.join(arguments)}")
+    last_output = ""
+
+    for candidate in candidates:
+        success, output = candidate.run_shell_command(
+            command, print_output=True, _sudo=True
+        )
+        if success:
+            return True, output.stdout or ""
+
+        # a failure with a healthy API server is a real kubectl error, not a bad node
+        ready, _ = candidate.run_shell_command(
+            StringCommand("kubectl get --raw /readyz"), _sudo=True
+        )
+        last_output = output.stderr or output.stdout or ""
+        if ready:
+            break
+
+    if ignore_errors:
+        return False, last_output
+    raise RuntimeError(f"kubectl {shlex.join(arguments)} failed: {last_output}")
+
+
+def run_kubectl_on_control_plane(
+    node: Host, arguments: list[str], ignore_errors: bool = False
+) -> bool:
+    return kubectl_on_control_plane(node, arguments, ignore_errors)[0]
 
 
 def reboot_node() -> None:
     node_name = host.get_fact(server_facts.Hostname)
-    control_plane = next(
-        candidate
-        for candidate in inventory.hosts.values()
-        if candidate.name != host.name and candidate.data.get("etcd_voter", True)
-    )
+    control_plane = host
 
     # cordon the node
     run_kubectl_on_control_plane(control_plane, ["cordon", node_name])
+
+    # DNS is a single replica, and draining would stop it before a new one is
+    # running. Since the node is now cordoned, restarting the deployment surges
+    # the replacement onto another node, and we wait for it to be ready first.
+    _, dns_pods = kubectl_on_control_plane(
+        control_plane,
+        [
+            "get",
+            "pods",
+            "-n",
+            "technitium-dns",
+            "-l",
+            "app=technitium-dns",
+            "--field-selector",
+            f"spec.nodeName={node_name}",
+            "-o",
+            "name",
+        ],
+    )
+    if dns_pods.strip():
+        deployment = "deployment/technitium-dns-deployment"
+        run_kubectl_on_control_plane(
+            control_plane, ["rollout", "restart", "-n", "technitium-dns", deployment]
+        )
+        run_kubectl_on_control_plane(
+            control_plane,
+            ["rollout", "status", "-n", "technitium-dns", deployment, "--timeout=300s"],
+        )
 
     # drain the node
     # without --disable-eviction, longhorn may make it wait forever.
