@@ -9,7 +9,7 @@ repos:
       - id: trailing-whitespace
       - id: check-merge-conflict
       - id: mixed-line-ending
-  - repo: https://gitlab.com/bmares/check-json5
+  - repo: https://pkgs.nathanv.app/git/gitlab/bmares/check-json5.git
     rev: v1.0.1
     hooks:
       - id: check-json5
@@ -21,11 +21,11 @@ repos:
         id: ruff-check
       - id: ruff-format
   - repo: https://pkgs.nathanv.app/git/github/astral-sh/ty-pre-commit
-    rev: v1.0.0
+    rev: v1.3.0
     hooks:
       - id: ty
   - repo: https://pkgs.nathanv.app/git/github/astral-sh/uv-pre-commit
-    rev: 0.13.11
+    rev: 0.13.13
     hooks:
       - id: uv-lock
   - repo: https://pkgs.nathanv.app/git/github/tarioch/flux-check-hook
