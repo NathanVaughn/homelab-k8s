@@ -12,7 +12,7 @@ spec:
         kind: HelmRepository
         name: harbor-repo
         namespace: harbor
-      version: "1.19.4"
+      version: "1.20.0"
   interval: 1h0m0s
   # Apply AppArmor profile to the database StatefulSet
   # Default containerd AppArmor profile breaks postgres signalling on kernel 7.0.0-42
