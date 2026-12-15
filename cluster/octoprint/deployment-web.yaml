@@ -34,7 +34,7 @@ spec:
             - name: PIP_INDEX_URL
               value: https://pkgs.nathanv.app/pypi/simple/
           # registry-proxy image-prefix
-          image: cr.nathanv.app/ghcr.io/octoprint/octoprint:2.0.2
+          image: cr.nathanv.app/ghcr.io/octoprint/octoprint:2.0.3
           name: octoprint
           imagePullPolicy: Always
           securityContext:
