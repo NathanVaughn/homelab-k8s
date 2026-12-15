@@ -31,7 +31,7 @@ spec:
             - secretRef:
                 name: adsb-piaware-env
           # registry-proxy image-prefix
-          image: cr.nathanv.app/ghcr.io/sdr-enthusiasts/docker-piaware@sha256:8c4ed8341213f5b55a6b447788292af1ef4a908c863dba43fa7dcaf35c148096
+          image: cr.nathanv.app/ghcr.io/sdr-enthusiasts/docker-piaware@sha256:2b5f9228a2b9a6a947319950023bb3cacc2e25144a28491ae1609e9dc8711bad
           name: piaware
           volumeMounts:
             - mountPath: /run

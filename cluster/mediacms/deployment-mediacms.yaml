@@ -18,7 +18,7 @@ spec:
       initContainers:
         - name: migrations
           # registry-proxy image-prefix
-          image: cr.nathanv.app/docker.io/mediacms/mediacms@sha256:bb22cc8b06e20018f47c7dec5ce5590d42727c066ea88dbf0c1a9815d1f70baa
+          image: cr.nathanv.app/docker.io/mediacms/mediacms@sha256:5db1c5d1d50546ffccb320bc9f0df1bf417283fe700f81f4774ecd1d38712e37
           args: ["./deploy/docker/prestart.sh"]
           env:
             - name: ENABLE_MIGRATIONS
@@ -52,7 +52,7 @@ spec:
               name: mediacms-media-vol
         - name: seed-files
           # registry-proxy image-prefix
-          image: cr.nathanv.app/docker.io/curlimages/curl:8.23.0
+          image: cr.nathanv.app/docker.io/curlimages/curl:8.24.0
           command: ['sh', '-c']
           args: ['mkdir -p /home/mediacms.io/mediacms/media_files/userlogos/ && cd /home/mediacms.io/mediacms/media_files/userlogos/ && curl -o banner.jpg https://raw.githubusercontent.com/mediacms-io/mediacms/refs/heads/main/media_files/userlogos/banner.jpg && curl -o poster_audio.jpg https://raw.githubusercontent.com/mediacms-io/mediacms/refs/heads/main/media_files/userlogos/poster_audio.jpg && curl -o user.jpg https://raw.githubusercontent.com/mediacms-io/mediacms/refs/heads/main/media_files/userlogos/user.jpg']
           volumeMounts:
@@ -61,7 +61,7 @@ spec:
       containers:
         - name: mediacms
           # registry-proxy image-prefix
-          image: cr.nathanv.app/docker.io/mediacms/mediacms@sha256:bb22cc8b06e20018f47c7dec5ce5590d42727c066ea88dbf0c1a9815d1f70baa
+          image: cr.nathanv.app/docker.io/mediacms/mediacms@sha256:5db1c5d1d50546ffccb320bc9f0df1bf417283fe700f81f4774ecd1d38712e37
           ports:
             - containerPort: 80
           env:
