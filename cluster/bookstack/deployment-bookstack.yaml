@@ -65,7 +65,7 @@ spec:
             - secretRef:
                 name: bookstack-app-env
           # registry-proxy image-prefix
-          image: cr.nathanv.app/lscr.io/linuxserver/bookstack:26.12.20261208
+          image: cr.nathanv.app/lscr.io/linuxserver/bookstack:26.12.20261215
           name: bookstack
           ports:
             - containerPort: 80
