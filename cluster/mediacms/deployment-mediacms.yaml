@@ -18,7 +18,7 @@ spec:
       initContainers:
         - name: migrations
           # registry-proxy image-prefix
-          image: cr.nathanv.app/docker.io/mediacms/mediacms@sha256:5db1c5d1d50546ffccb320bc9f0df1bf417283fe700f81f4774ecd1d38712e37
+          image: cr.nathanv.app/docker.io/mediacms/mediacms@sha256:52a62427c09c3cd7bb91826a27e2792b68ca2e0f6e6734a82db3d4bab1ca3ebd
           args: ["./deploy/docker/prestart.sh"]
           env:
             - name: ENABLE_MIGRATIONS
@@ -61,7 +61,7 @@ spec:
       containers:
         - name: mediacms
           # registry-proxy image-prefix
-          image: cr.nathanv.app/docker.io/mediacms/mediacms@sha256:5db1c5d1d50546ffccb320bc9f0df1bf417283fe700f81f4774ecd1d38712e37
+          image: cr.nathanv.app/docker.io/mediacms/mediacms@sha256:52a62427c09c3cd7bb91826a27e2792b68ca2e0f6e6734a82db3d4bab1ca3ebd
           ports:
             - containerPort: 80
           env:

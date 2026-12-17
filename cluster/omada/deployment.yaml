@@ -50,7 +50,7 @@ spec:
             - name: TZ
               value: "America/Chicago"
           # registry-proxy image-prefix
-          image: cr.nathanv.app/docker.io/mbentley/omada-controller:6.3.0.112
+          image: cr.nathanv.app/docker.io/mbentley/omada-controller:6.4.0.53
           name: omada
           securityContext:
             appArmorProfile:
@@ -65,6 +65,9 @@ spec:
             - containerPort: 8843
               protocol: TCP
               name: portal-https
+            - containerPort: 8044
+              protocol: TCP
+              name: upgrade-https
             - containerPort: 29812
               protocol: TCP
               name: adopt-v1
