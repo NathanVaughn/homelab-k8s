@@ -28,7 +28,9 @@ spec:
     # Network devices need to reach the controller
     - ports:
         - protocol: TCP
-          port: 29812
+          port: 8044
+        - protocol: UDP
+          port: 19810
         - protocol: UDP
           port: 27001
         - protocol: UDP
@@ -36,13 +38,15 @@ spec:
         - protocol: TCP
           port: 29811
         - protocol: TCP
+          port: 29812
+        - protocol: TCP
+          port: 29813
+        - protocol: TCP
           port: 29814
         - protocol: TCP
           port: 29815
         - protocol: TCP
           port: 29816
-        - protocol: TCP
-          port: 29813
         - protocol: TCP
           port: 29817
   egress:

@@ -21,6 +21,9 @@ spec:
     - port: 8843
       protocol: TCP
       name: portal-https
+    - port: 8044
+      protocol: TCP
+      name: upgrade-https
     - port: 29812
       protocol: TCP
       name: adopt-v1
