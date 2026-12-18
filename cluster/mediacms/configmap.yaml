@@ -8,7 +8,7 @@ data:
     import os
 
     FRONTEND_HOST = 'https://videos.nathanv.app'
-    PORTAL_NAME = 'MediaCMS'
+    PORTAL_NAME = 'Videos'
     REDIS_LOCATION = 'redis://mediacms-redis-service.mediacms.svc.cluster.local:6379/1'
 
     DATABASES = {
