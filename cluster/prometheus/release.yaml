@@ -13,6 +13,10 @@ spec:
         name: prometheus-repo
         namespace: prometheus
       version: "96.9.0"
+  install:
+    crds: Create
+  upgrade:
+    crds: CreateReplace
   interval: 1h0m0s
   values:
     grafana:
