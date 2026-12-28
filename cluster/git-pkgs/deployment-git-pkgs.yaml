@@ -26,7 +26,7 @@ spec:
             - name: PROXY_METADATA_TTL
               value: 5m
             - name: PROXY_STORAGE_MAX_SIZE
-              value: 10GB
+              value: 9.5GB
           envFrom:
             - secretRef:
                 name: git-pkgs-app-env
