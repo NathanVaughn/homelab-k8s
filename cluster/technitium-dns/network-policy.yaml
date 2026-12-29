@@ -56,6 +56,15 @@ spec:
     # Intra-namespace
     - to:
         - podSelector: {}
+    # Cluster HTTPS via the per-node LoadBalancer addresses
+    - to:
+        - ipBlock:
+            cidr: 10.10.10.10/32
+        - ipBlock:
+            cidr: 10.10.10.11/32
+      ports:
+        - protocol: TCP
+          port: 53443
     # External (upstream DNS resolution, DoH, DoT)
     - to:
         - ipBlock:

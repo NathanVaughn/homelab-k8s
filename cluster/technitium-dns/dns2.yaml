@@ -6,4 +6,4 @@ metadata:
 spec:
   # for the actual dns service
   hostname: dns.svc.nathanv.home
-  internalService: technitium-dns-service
+  internalService: technitium-dns-primary-service

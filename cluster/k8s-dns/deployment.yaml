@@ -19,7 +19,7 @@ spec:
       containers:
         - env:
             - name: TECHNITIUM_HOST
-              value: http://technitium-dns-service.technitium-dns.svc.cluster.local:5380
+              value: http://technitium-dns-primary-service.technitium-dns.svc.cluster.local:5380
           envFrom:
             - secretRef:
                 name: k8s-dns-env

@@ -5,6 +5,27 @@
 In Authentik, create a proxy provider for a single application with the URL
 `https://technitium-dns.nathanv.app`. Ensure you assign the application to an outpost.
 
+##  Clustering
+
+In the primary server's UI, go to Administration -> Cluster ->
+Initialize -> New Cluster. Choose a permanent cluster domain that does not
+conflict with existing zones and use `10.10.10.10` as the primary node IP.
+Record the displayed primary node URL. Initializing enables HTTPS if needed.
+
+Access the secondary's web UI directly, for example:
+
+```sh
+kubectl -n technitium-dns port-forward service/technitium-dns-secondary-service 15380:5380
+```
+
+Open `http://localhost:15380`, log in, then select Administration ->
+Cluster -> Initialize -> Join Cluster. Use `10.10.10.11` as the secondary
+node IP, the primary URL from above, and `10.10.10.10` as the primary IP
+override if its hostname cannot be resolved. Authenticate with the primary
+administrator account. Joining overwrites the secondary's configuration.
+Configure a trusted certificate or, for the initial join only, explicitly
+accept the self-signed certificate after verifying the endpoint.
+
 ## Bitwarden secrets
 
 - `TECHNITIUM_DNS_DB_DATABASE`

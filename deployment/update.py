@@ -56,36 +56,18 @@ def reboot_node() -> None:
     node_name = host.get_fact(server_facts.Hostname)
     control_plane = host
 
+    dns_rollout = [
+        "rollout",
+        "status",
+        "-n",
+        "technitium-dns",
+        "statefulset/technitium-dns",
+        "--timeout=300s",
+    ]
+    run_kubectl_on_control_plane(control_plane, dns_rollout)
+
     # cordon the node
     run_kubectl_on_control_plane(control_plane, ["cordon", node_name])
-
-    # DNS is a single replica, and draining would stop it before a new one is
-    # running. Since the node is now cordoned, restarting the deployment surges
-    # the replacement onto another node, and we wait for it to be ready first.
-    _, dns_pods = kubectl_on_control_plane(
-        control_plane,
-        [
-            "get",
-            "pods",
-            "-n",
-            "technitium-dns",
-            "-l",
-            "app=technitium-dns",
-            "--field-selector",
-            f"spec.nodeName={node_name}",
-            "-o",
-            "name",
-        ],
-    )
-    if dns_pods.strip():
-        deployment = "deployment/technitium-dns-deployment"
-        run_kubectl_on_control_plane(
-            control_plane, ["rollout", "restart", "-n", "technitium-dns", deployment]
-        )
-        run_kubectl_on_control_plane(
-            control_plane,
-            ["rollout", "status", "-n", "technitium-dns", deployment, "--timeout=300s"],
-        )
 
     # drain the node
     # without --disable-eviction, longhorn may make it wait forever.
@@ -129,6 +111,8 @@ def reboot_node() -> None:
         raise RuntimeError(
             f"Failed to uncordon node {node_name} after {max_retries} attempts"
         )
+
+    run_kubectl_on_control_plane(control_plane, dns_rollout)
 
 
 # check if server needs a reboot

@@ -1,10 +1,14 @@
 apiVersion: apps/v1
-kind: Deployment
+kind: StatefulSet
 metadata:
-  name: technitium-dns-deployment
+  name: technitium-dns
   namespace: technitium-dns
 spec:
-  replicas: 1
+  serviceName: technitium-dns-headless
+  replicas: 2
+  minReadySeconds: 30
+  updateStrategy:
+    type: RollingUpdate
   selector:
     matchLabels:
       app: technitium-dns
@@ -24,6 +28,12 @@ spec:
                     operator: In
                     values:
                       - network
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+            - labelSelector:
+                matchLabels:
+                  app: technitium-dns
+              topologyKey: kubernetes.io/hostname
       containers:
         - name: technitium-dns
           image: docker.io/technitium/dns-server:15.6.2
@@ -32,14 +42,24 @@ spec:
               type: Unconfined
           ports:
             - containerPort: 5380
+            - containerPort: 53443
             - containerPort: 53
               protocol: TCP
             - containerPort: 53
               protocol: UDP
+          readinessProbe:
+            tcpSocket:
+              port: 53
           volumeMounts:
             - mountPath: /etc/dns
-              name: technitium-dns-vol-config
-      volumes:
-        - name: technitium-dns-vol-config
-          persistentVolumeClaim:
-            claimName: technitium-dns-pvc-config
+              name: config
+  volumeClaimTemplates:
+    - metadata:
+        name: config
+      spec:
+        storageClassName: longhorn
+        accessModes:
+          - ReadWriteOnce
+        resources:
+          requests:
+            storage: 1Gi

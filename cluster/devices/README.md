@@ -38,8 +38,9 @@ static devices, `.30+` DHCP.
 | control plane           | 10.10.10.1  | k8s-control-plane.svc.nathanv.home |
 | traefik (reverse proxy) | 10.10.10.2  | reverse-proxy.svc.nathanv.home     |
 | chrony (NTP)            | 10.10.10.3  | ntp.svc.nathanv.home               |
-| Omada                   | 10.10.10.4  | omada.svc.nathanv.home             |
-| technitium (DNS)        | 10.10.10.10 | dns.svc.nathanv.home               |
+| omada                   | 10.10.10.4  | omada.svc.nathanv.home             |
+| technitium (DNS 1)      | 10.10.10.10 | dns.svc.nathanv.home               |
+| technitium (DNS 2)      | 10.10.10.11 |                                    |
 
 The kube-vip pool for other services is 10.10.10.100 - 10.10.10.250. The gateway must route 10.10.10.0/24.
 

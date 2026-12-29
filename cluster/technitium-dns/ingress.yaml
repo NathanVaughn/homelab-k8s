@@ -10,7 +10,7 @@ spec:
     - match: Host(`technitium-dns.nathanv.app`)
       kind: Rule
       services:
-        - name: technitium-dns-service
+        - name: technitium-dns-primary-service
           port: 5380
       middlewares:
         - name: authentik-forward-auth

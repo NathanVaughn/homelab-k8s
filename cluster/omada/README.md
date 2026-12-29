@@ -20,6 +20,7 @@ Default VLAN:
 VLAN ID: 1
 Set the IP address and mask to `10.0.0.1/20`.
 Set the DHCP pool range to `10.0.0.30 - 10.0.15.254`.
+Set the DNS servers to `10.10.10.10` and `10.10.10.11`.
 
 IOT VLAN:
 
