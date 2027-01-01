@@ -91,6 +91,7 @@ spec:
         trivy:
           storageClass: longhorn
           accessMode: ReadWriteOnce
+          size: 10Gi
   valuesFrom:
     - kind: Secret
       name: harbor-secrets
