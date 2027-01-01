@@ -12,3 +12,11 @@ After the changes are complete, resume it:
 ```sh
 flux resume kustomization flux-system -n flux-system
 ```
+
+Changes actually need to be committed for Flux to apply them.
+Manually force Flux to reconcile the changes with:
+
+```sh
+flux reconcile source git flux-system
+flux reconcile kustomization flux-system -n flux-system
+```
