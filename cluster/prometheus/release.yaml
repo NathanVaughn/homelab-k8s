@@ -101,7 +101,7 @@ spec:
               accessModes: ["ReadWriteOnce"]
               resources:
                 requests:
-                  storage: 20Gi
+                  storage: 40Gi
     # registry-proxy block-start
     crds:
       upgradeJob:
